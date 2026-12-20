@@ -53,6 +53,12 @@ def _parse_iso_utc(raw: str) -> datetime:
     cleaned = raw.strip()
     if cleaned.endswith("Z"):
         cleaned = cleaned[:-1] + "+00:00"
+    # Python 3.10's datetime.fromisoformat requires 3 or 6 fractional digits.
+    cleaned = re.sub(
+        r"\.(\d+)(?=[+-]\d{2}:\d{2}|$)",
+        lambda m: "." + (m.group(1) + "000000")[:6],
+        cleaned,
+    )
     dt = datetime.fromisoformat(cleaned)
     if dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
