@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tr-quake-aggregator"
+version = "0.1.0"
+description = "Zero-dependency Python aggregator and spatiotemporal deduplicator for Turkish earthquake feeds (AFAD, Kandilli/KOERI, EMSC)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "CMFROOT"},
+]
+keywords = ["earthquake", "seismology", "turkey", "afad", "kandilli", "koeri", "emsc", "geojson"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+
+[project.scripts]
+tr-quake = "tr_quake_aggregator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
